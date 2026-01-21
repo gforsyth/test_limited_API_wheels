@@ -47,3 +47,35 @@ cuvs/neighbors/vamana/vamana.abi3.so
 cuvs/preprocessing/quantize/binary/binary.abi3.so
 cuvs/preprocessing/quantize/scalar/scalar.abi3.so
 ```
+
+
+## Example setup using `uv/venv` for base environment
+
+Create a new venv and activate it using `uv`.
+
+``` sh
+uv venv -n cudf_venv --python 3.13  # make sure Python is >=3.10,<=3.13
+```
+
+``` sh
+source cudf_venv/bin/activate
+```
+
+This is a bit awkward, but now use `uv` to install `pip` in the venv:
+
+``` sh
+uv pip install pip
+```
+
+Confirm that `which pip` shows you in the clean venv:
+
+``` sh
+$ which pip
+/home/gforsyth/github.com/rapidsai/test_sabi_wheels/cudf_venv/bin/pip
+```
+
+Now `source` the appropriate setup file for your project:
+
+``` sh
+source set_up_limited_api_cudf.sh
+```
