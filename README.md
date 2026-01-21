@@ -1,3 +1,10 @@
+# Testing RAPIDS wheels built with the limited API
+
+All of these wheels have been built in PRs to the various RAPIDS projects.
+Each of the per-project setup scripts will handle installing the experimental
+wheels for the project itself, as well as the experimental builds of any RAPIDS
+projects that are dependencies.
+
 ## Example setup using `conda` for base environment
 
 Create the environment, only specifying the CUDA version and making sure that
@@ -13,13 +20,15 @@ Activate the environment
 conda activate cuvs_test_sabi
 ```
 
-Once the environment is activated, `source` the appropriate setup file for your project:
+Once the environment is activated, `source` the appropriate setup file for your
+project:
 
 ``` sh
 source set_up_limited_api_cuvs.sh
 ```
 
-Check that the installed wheel contains files ending in `abi3.so`, indicating that the wheel was built with limited API support:
+Check that the installed wheel contains files ending in `abi3.so`, indicating
+that the wheel was built with limited API support:
 
 ``` sh
 $ pip show -f cuvs-cu13 | grep abi3.so
